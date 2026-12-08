@@ -1,6 +1,6 @@
 import { addDays, format, startOfWeek } from "date-fns";
 
-export const demoDate = "2026-10-08";
+export const demoDate = format(new Date(), "yyyy-MM-dd");
 export type CalendarItem = { id: string; title: string; date: string; time: string; area: string; kind: "task" | "appointment"; done?: boolean | undefined };
 export function weekDates(date: string) {
   const start = startOfWeek(new Date(`${date}T12:00:00`), { weekStartsOn: 1 });

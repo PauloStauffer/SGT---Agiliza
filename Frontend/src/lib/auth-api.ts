@@ -1,14 +1,21 @@
+import { ApiError, apiRequest, setAuthToken } from "@/lib/api";
+
 export type AuthUser = {
   id: number;
   name: string;
   email: string;
+  course?: string | null | undefined;
+  bio?: string | null | undefined;
+  timeZone?: string | undefined;
+  language?: string | undefined;
 };
 
 export type AuthField = "name" | "email" | "password";
+const isAuthField = (field: string | undefined): field is AuthField =>
+  field === "name" || field === "email" || field === "password";
 
 export class AuthApiError extends Error {
   readonly field: AuthField | undefined;
-
   constructor(message: string, field?: AuthField) {
     super(message);
     this.name = "AuthApiError";
@@ -16,42 +23,30 @@ export class AuthApiError extends Error {
   }
 }
 
-const API_BASE_URL = (import.meta.env["VITE_API_URL"] ?? "").replace(/\/$/, "");
-
 async function requestAuth(
   endpoint: "login" | "register",
   payload: Record<string, string>,
 ): Promise<AuthUser> {
-  let response: Response;
+  let result: { user?: AuthUser; token?: string };
   try {
-    response = await fetch(`${API_BASE_URL}/api/auth/${endpoint}`, {
+    result = await apiRequest<{ user: AuthUser; token: string }>(`/api/auth/${endpoint}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw new AuthApiError(error.message, isAuthField(error.field) ? error.field : undefined);
+    }
     throw new AuthApiError(
-      "Não foi possível conectar ao servidor. Tente novamente.",
+      error instanceof Error ? error.message : "Não foi possível conectar ao servidor. Tente novamente.",
     );
   }
 
-  const result = (await response.json().catch(() => null)) as {
-    user?: AuthUser;
-    message?: string;
-    field?: AuthField;
-  } | null;
-
-  if (!response.ok) {
-    throw new AuthApiError(
-      result?.message ?? "Não foi possível concluir a solicitação.",
-      result?.field,
-    );
-  }
-
-  if (!result?.user) {
+  if (!result.user || !result.token) {
     throw new AuthApiError("O servidor retornou uma resposta inválida.");
   }
 
+  setAuthToken(result.token);
   return result.user;
 }
 

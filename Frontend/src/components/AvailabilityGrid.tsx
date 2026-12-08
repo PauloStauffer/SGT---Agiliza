@@ -5,7 +5,16 @@ import { cn } from "@/lib/utils";
 const days = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 const periods = ["Manhã", "Tarde", "Noite"];
 const kinds = ["Livre", "Trabalho", "Estudo", "Indisponível"] as const;
-type Kind = (typeof kinds)[number];
+export type AvailabilityKind = (typeof kinds)[number];
+type Kind = AvailabilityKind;
+export function isAvailabilityGrid(value: unknown): value is Kind[][] {
+  return Array.isArray(value) && value.length === 3
+    && value.every((row) => Array.isArray(row) && row.length === 7
+      && row.every((item) => kinds.some((kind) => kind === item)));
+}
+export function createDefaultAvailabilityGrid(): Kind[][] {
+  return periods.map((p) => days.map((_, i) => (i >= 5 ? (p === "Noite" ? "Indisponível" : "Livre") : p === "Manhã" ? "Trabalho" : p === "Tarde" ? "Estudo" : "Livre")));
+}
 const style: Record<Kind, string> = {
   Livre: "bg-success-soft text-success border-success/30",
   Trabalho: "bg-primary-soft text-primary border-primary/30",
@@ -13,11 +22,14 @@ const style: Record<Kind, string> = {
   Indisponível: "bg-muted text-muted-foreground border-border",
 };
 
-export function AvailabilityGrid() {
-  const [grid, setGrid] = useState<Kind[][]>(() =>
-    periods.map((p) => days.map((d, i) => (i >= 5 ? (p === "Noite" ? "Indisponível" : "Livre") : p === "Manhã" ? "Trabalho" : p === "Tarde" ? "Estudo" : "Livre"))),
-  );
-  const cycle = (r: number, c: number) => setGrid((g) => g.map((row, ri) => row.map((k, ci) => (ri === r && ci === c ? (kinds[(kinds.indexOf(k) + 1) % kinds.length] as Kind) : k))));
+export function AvailabilityGrid({ value, onChange }: { value?: Kind[][]; onChange?: (grid: Kind[][]) => void }) {
+  const [localGrid, setLocalGrid] = useState<Kind[][]>(createDefaultAvailabilityGrid);
+  const grid = value ?? localGrid;
+  const cycle = (r: number, c: number) => {
+    const updated = grid.map((row, ri) => row.map((k, ci) => (ri === r && ci === c ? (kinds[(kinds.indexOf(k) + 1) % kinds.length] as Kind) : k)));
+    if (onChange) onChange(updated);
+    else setLocalGrid(updated);
+  };
   const free = grid.flat().filter((k) => k === "Livre").length * 4;
   return (
     <div>
