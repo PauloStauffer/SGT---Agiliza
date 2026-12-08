@@ -12,6 +12,6 @@ public class WebConfig implements WebMvcConfigurer {
     public WebConfig(JdbcTemplate jdbc) { this.jdbc = jdbc; }
     @Override public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new AuthInterceptor(jdbc)).addPathPatterns("/api/**")
-                .excludePathPatterns("/api/auth/**");
+                .excludePathPatterns("/api/auth/register", "/api/auth/login");
     }
 }

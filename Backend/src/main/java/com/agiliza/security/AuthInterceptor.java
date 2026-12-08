@@ -2,9 +2,10 @@ package com.agiliza.security;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
-import java.util.Collections;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.servlet.HandlerInterceptor;
 
@@ -24,7 +25,8 @@ public class AuthInterceptor implements HandlerInterceptor {
         java.util.List<java.util.Map<String, Object>> rows = jdbc.queryForList(
                 "SELECT u.id_usuario AS id, u.nome AS name, u.email, u.curso AS course, u.bio, " +
                 "u.fuso_horario AS timeZone, u.idioma AS language FROM dbo.sessao_usuario s " +
-                "JOIN dbo.usuario u ON u.id_usuario=s.id_usuario_fk WHERE s.token_hash=? AND s.expira_em>SYSUTCDATETIME()", hash);
+                "JOIN dbo.usuario u ON u.id_usuario=s.id_usuario_fk WHERE s.token_hash=? AND s.expira_em>?",
+                hash, LocalDateTime.now(ZoneOffset.UTC));
         if (rows.isEmpty()) { response.sendError(401, "Sua sessão expirou. Entre novamente."); return false; }
         request.setAttribute("user", rows.get(0));
         request.setAttribute("tokenHash", hash);
