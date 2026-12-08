@@ -4,7 +4,7 @@ Sistema de Gestão de Tempo desenvolvido para organizar tarefas, compromissos e 
 
 ## Backend e banco de dados
 
-O backend usa Java 8, Spring Boot, JDBC e SQL Server. Para criar ou atualizar o esquema, execute [`CREATE DATABASE.txt`](./CREATE%20DATABASE.txt) no SQL Server. O script cria o banco `agiliza` se necessário e adiciona as tabelas/colunas usadas pela API; faça backup antes de aplicá-lo em um banco com dados importantes.
+O backend usa Java 25, Spring Boot 3.5.16, JDBC e SQL Server. Instale o JDK 25 e configure `JAVA_HOME`/`PATH` antes de iniciar. Execute [`CREATE DATABASE.txt`](./CREATE%20DATABASE.txt) para criar o banco `agiliza`; as migrations Flyway em `Backend/src/main/resources/db/migration` criam ou atualizam o esquema ao iniciar a API. Em um banco Agiliza não vazio criado pelo script anterior, o Flyway adota a versão 1 e aplica as migrations seguintes. Faça backup antes de atualizar um banco com dados importantes.
 
 Crie um arquivo `.env` na raiz com as credenciais do SQL Server:
 
@@ -32,12 +32,15 @@ Para a instância padrão `MSSQLSERVER`, use `DB_SERVER=localhost` e `DB_PORT=14
 
 Não versione o `.env`. A API usa sessões bearer com tokens aleatórios; somente o hash do token fica armazenado no banco e a sessão expira após 30 dias.
 
+`/api/**` é a API oficial e usa JDBC/SQL Server no schema `dbo`. Os antigos endpoints de demonstração usam um modelo JPA no schema separado `legacy` e só são registrados com o perfil explícito `local`; não ative esse perfil fora do desenvolvimento.
+
 Inicie a API a partir da pasta `Backend` (é necessário ter Maven instalado):
 
 ```sh
 cd Backend
 mvn spring-boot:run
 ```
+### SCRIPT DE INICIALIZAÇÂO
 
 Para iniciar backend e frontend juntos, abra o PowerShell na raiz e execute:
 
