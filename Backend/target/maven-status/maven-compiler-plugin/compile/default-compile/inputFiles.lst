@@ -1,5 +1,30 @@
-C:\Users\georg\OneDrive\Desktop\Agiliza2\Agiliza2\Backend\src\main\java\com\agiliza\AgilizaApplication.java
-C:\Users\georg\OneDrive\Desktop\Agiliza2\Agiliza2\Backend\src\main\java\com\agiliza\WebConfig.java
-C:\Users\georg\OneDrive\Desktop\Agiliza2\Agiliza2\Backend\src\main\java\com\agiliza\ApiController.java
-C:\Users\georg\OneDrive\Desktop\Agiliza2\Agiliza2\Backend\src\main\java\com\agiliza\security\AuthInterceptor.java
-C:\Users\georg\OneDrive\Desktop\Agiliza2\Agiliza2\Backend\src\main\java\com\agiliza\security\PasswordHasher.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\AgilizaApplication.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\ApiController.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\config\CorsConfig.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\config\LocalLegacyPersistenceConfiguration.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\domain\Appointment.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\domain\Area.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\domain\Goal.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\domain\InboxItem.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\domain\Task.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\domain\User.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\dto\TaskDtos.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\dto\UserDtos.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\repo\AppointmentRepository.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\repo\AreaRepository.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\repo\GoalRepository.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\repo\InboxRepository.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\repo\TaskRepository.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\repo\UserRepository.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\security\AuthInterceptor.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\security\PasswordHasher.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\service\TaskService.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\service\UserService.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\web\ApiExceptionHandler.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\web\AppointmentController.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\web\Patterns.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\web\SimpleControllers.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\web\TaskController.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\web\UserController.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\web\UsersController.java
+C:\Users\georg\OneDrive\Imagens\Agiliza - Version 1.1\Agiliza2\Backend\src\main\java\com\agiliza\WebConfig.java

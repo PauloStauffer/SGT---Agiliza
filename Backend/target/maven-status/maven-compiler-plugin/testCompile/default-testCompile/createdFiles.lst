@@ -1,0 +1,4 @@
+com\agiliza\SqlServerMigrationTest.class
+com\agiliza\ApiTaskExecutionIntegrationTest.class
+com\agiliza\UserTaskIntegrationTest.class
+com\agiliza\ApiProfileIntegrationTest.class
