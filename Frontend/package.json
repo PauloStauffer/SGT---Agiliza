@@ -9,6 +9,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
+    "test": "node --experimental-strip-types --test src/lib/agenda-calendar.test.ts src/lib/life-wheel.test.ts src/lib/painel.test.ts",
     "format": "prettier --write ."
   },
   "overrides": {

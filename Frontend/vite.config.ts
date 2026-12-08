@@ -6,11 +6,14 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const apiProxyTarget =
+  process.env["VITE_API_PROXY_TARGET"] ?? "http://127.0.0.1:3000";
+
 export default defineConfig({
   vite: {
     server: {
       proxy: {
-        "/api": "http://localhost:3000",
+        "/api": apiProxyTarget,
       },
     },
   },
